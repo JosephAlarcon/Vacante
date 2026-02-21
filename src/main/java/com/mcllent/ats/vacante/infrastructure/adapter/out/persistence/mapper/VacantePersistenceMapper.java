@@ -62,7 +62,6 @@ public final class VacantePersistenceMapper {
             entity.getTarifa(),
             entity.getEsquemaContratacion(),
             entity.getPerfilSolicitado(),            
-            // NOMBRES PARA EL CRUD COMPLETO
             entity.getTipoPosicion() != null ? entity.getTipoPosicion().getNombre() : null,
             entity.getTipoVacante() != null ? entity.getTipoVacante().getNombre() : null,
             entity.getEstatusVacante() != null ? entity.getEstatusVacante().getNombre() : null,

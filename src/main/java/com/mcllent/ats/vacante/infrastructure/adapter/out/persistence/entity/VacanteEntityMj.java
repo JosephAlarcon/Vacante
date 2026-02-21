@@ -11,7 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate; 
+import jakarta.persistence.PreUpdate; // FALTABA ESTE IMPORT
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,6 +26,8 @@ public class VacanteEntityMj {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_vacante")
     private Long id;
+
+    // --- RELACIONES POR OBJETO (Soportan el Mapper Híbrido) ---
 
     @ManyToOne
     @JoinColumn(name = "id_cliente", nullable = false)
@@ -113,6 +115,7 @@ public class VacanteEntityMj {
     @Column(name = "nombre_cliente", length = 255)
     private String nombreCliente;
 
+    // Se mantiene como ID simple según tu requerimiento
     @Column(name = "id_empresa_contratante")
     private Long idEmpresaContratante;
 
@@ -154,7 +157,7 @@ public class VacanteEntityMj {
     
     @Column (name = "status", nullable = false)
     private Boolean status = true;
-    
+
     @PrePersist
     void prePersist() {
         this.fechaCreacion = LocalDateTime.now();

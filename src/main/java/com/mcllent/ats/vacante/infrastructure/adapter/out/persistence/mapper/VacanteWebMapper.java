@@ -21,8 +21,7 @@ public class VacanteWebMapper {
                 v.usuarioResponsableNombre(),
                 v.fechaLimite(),
                 v.fechaCreacion(),
-                v.numeroPosiciones(),
-                
+                v.numeroPosiciones(),                
                 v.idCliente(),
                 v.idTipoPosicion(),
                 v.idTipoVacante(),
@@ -54,7 +53,9 @@ public class VacanteWebMapper {
                 v.reingreso(),
                 v.nombreProyecto(),
                 v.descRequerimiento(),
-                v.status()
+                v.status(),
+                null,
+                null
         ); 
     }
 

@@ -18,6 +18,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
 
+
 @Setter
 @Getter
 @Entity
@@ -32,7 +33,7 @@ public class VacanteEntity {
     @Column(name = "nombre_vacante", length = 255)
     private String nombreVacante;
 
-    @Column(name = "formacion", length = 500)	
+    @Column(name = "formacion", length = 500)
     private String formacion;
 
     @Column(name = "formacion_complementaria", length = 1000)
@@ -160,5 +161,8 @@ public class VacanteEntity {
     @PrePersist
     protected void onCreate() {
         this.fechaCreacion = LocalDateTime.now();
+        if (this.status == null) {
+            this.status = true;
+        }
     }
 }

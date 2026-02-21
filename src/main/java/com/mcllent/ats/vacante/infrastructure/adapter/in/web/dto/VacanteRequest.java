@@ -47,4 +47,6 @@ public record VacanteRequest(
 	     Boolean status,
 	     VacanteSeleccionRequest seleccion,
 	     RequestSiglas siglas
-		) {}
+		) {
+
+}

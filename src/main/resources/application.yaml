@@ -36,7 +36,7 @@ security:
 
 logging:
   level:
-    root: DEBUG
+    root: INFO
     org.springframework.web: DEBUG
     org.springframework.http: DEBUG
     org.springframework.http.converter: DEBUG

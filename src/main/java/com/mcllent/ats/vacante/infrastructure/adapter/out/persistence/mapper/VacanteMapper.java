@@ -28,7 +28,7 @@ public final class VacanteMapper {
                 s.getStatus(),
                 s.getFechaCreacion(),
                 s.getPublicarCampo(),
-                null
+                e
             );
         }
 
@@ -112,11 +112,7 @@ public final class VacanteMapper {
         e.setNombreCliente(d.nombreCliente());
         e.setIdEmpresaContratante(d.idEmpresaContratante());
         e.setPublicarCampo(d.publicarCampo());
-        if (d.tipoRequerimiento() != null && !d.tipoRequerimiento().isEmpty()) {
-            e.setTipoRequerimiento(Integer.parseInt(d.tipoRequerimiento()));
-        } else {
-            e.setTipoRequerimiento(0); 
-        }        
+        e.setTipoRequerimiento(Integer.parseInt(d.tipoRequerimiento()));
         e.setDescRequerimientoPublicar(d.descRequerimientoPublicar());
         e.setTecnologias(d.tecnologias());
         e.setHerramientas(d.herramientas());
@@ -124,6 +120,7 @@ public final class VacanteMapper {
         e.setFunciones(d.funciones());
         e.setTarifa(d.tarifa());
         e.setEsquemaCotizacion(d.esquemaContratacion());
+        e.setStatus(d.status() != null ? d.status() : true);
         
         if (d.seleccion() != null) {
             VacanteSeleccionContratacionEntity s = new VacanteSeleccionContratacionEntity();
@@ -185,8 +182,8 @@ public final class VacanteMapper {
             e.nombreProyecto(),
             e.numeroPosiciones(),
             e.comentariosAdicionales(),
-            e.idUsuarioCreo() != null ? e.idUsuarioCreo().longValue() : 0L,
-            e.idUsuarioResponsable() != null ? e.idUsuarioResponsable().longValue() : 0L,
+            e.idUsuarioCreo().longValue(),
+            e.idUsuarioResponsable().longValue(),
             e.statusPublicada(),
             e.descRequerimiento(),
             e.fechaCreacion(),
@@ -205,7 +202,7 @@ public final class VacanteMapper {
             e.esquemaCotizacion(),
             e.perfilSolicitado(),
             seleccionDominio,
-            e.status(),
+            true,
             null,
             null,
             null,
@@ -272,10 +269,8 @@ public final class VacanteMapper {
             e.funciones(),
             e.tarifa(),
             e.esquemaContratacion(),
-            e.perfilSolicitado(),
             e.status(),
             seleccion
-            
         );
     }
 }

@@ -1,6 +1,7 @@
 package com.mcllent.ats.vacante.infrastructure.adapter.in.web.dto;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record VacanteConsultaResponse(
         Long idVacante,
@@ -15,8 +16,7 @@ public record VacanteConsultaResponse(
         String responsable,
         LocalDate fechaLimite,
         LocalDateTime fechaCreacion,
-        Integer numeroPosiciones,
-        
+        Integer numeroPosiciones,        
         Long idCliente,
         Long idTipoPosicion,
         Long idTipoVacante,
@@ -48,5 +48,7 @@ public record VacanteConsultaResponse(
         Boolean reingreso,
         String nombreProyecto,
         String descRequerimiento,
-        Boolean status
+        Boolean status,
+        List<VacanteEstatusCandidatoResponse> candidatos,
+        Integer totalCandidatos
 ) {}
