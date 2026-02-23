@@ -1,0 +1,14 @@
+# Archivos compilados de Java
+*.class
+
+# Carpetas de construcción de Maven y del sistema
+target/
+bin/
+
+# Archivos de configuración de Eclipse/IDE
+.settings/
+.project
+.classpath
+
+# Archivos de propiedades de Maven autogenerados
+pom.properties
