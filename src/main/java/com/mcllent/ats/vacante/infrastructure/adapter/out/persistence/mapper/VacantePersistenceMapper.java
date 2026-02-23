@@ -140,7 +140,7 @@ public final class VacantePersistenceMapper {
         e.setNombreCliente(v.nombreCliente());
         
         // Conversión segura de Long a Integer si es necesario
-     // Forma segura de asignar Long desde el Dominio a la Entidad
+        // Forma segura de asignar Long desde el Dominio a la Entidad
         if (v.idEmpresaContratante() != null) {
             // Si tu entidad recibe Long, le pasamos el valor directamente del record
             e.setIdEmpresaContratante(v.idEmpresaContratante());

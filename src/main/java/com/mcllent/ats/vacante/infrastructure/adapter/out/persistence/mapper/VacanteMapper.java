@@ -112,11 +112,13 @@ public final class VacanteMapper {
         e.setNombreCliente(d.nombreCliente());
         e.setIdEmpresaContratante(d.idEmpresaContratante());
         e.setPublicarCampo(d.publicarCampo());
+        
         if (d.tipoRequerimiento() != null && !d.tipoRequerimiento().isEmpty()) {
             e.setTipoRequerimiento(Integer.parseInt(d.tipoRequerimiento()));
         } else {
             e.setTipoRequerimiento(0); 
         }        
+        
         e.setDescRequerimientoPublicar(d.descRequerimientoPublicar());
         e.setTecnologias(d.tecnologias());
         e.setHerramientas(d.herramientas());
@@ -124,6 +126,7 @@ public final class VacanteMapper {
         e.setFunciones(d.funciones());
         e.setTarifa(d.tarifa());
         e.setEsquemaCotizacion(d.esquemaContratacion());
+        e.setStatus(d.status() != null ? d.status() : true);
         
         if (d.seleccion() != null) {
             VacanteSeleccionContratacionEntity s = new VacanteSeleccionContratacionEntity();
@@ -148,7 +151,7 @@ public final class VacanteMapper {
 
         VacanteSeleccion seleccionDominio = null;
         if (e.seleccion() != null) {
-           
+            
             seleccionDominio = new VacanteSeleccion(
                 e.seleccion().idSeleccion(),
                 e.seleccion().numeroEntrevistas(),
@@ -218,7 +221,7 @@ public final class VacanteMapper {
 
         VacanteSeleccionRequest seleccion = null;
         if (e.seleccion() != null) {
-           
+            
             seleccion = new VacanteSeleccionRequest(
                 e.seleccion().idSeleccion(),
                 e.seleccion().numeroEntrevistas(),
@@ -275,7 +278,6 @@ public final class VacanteMapper {
             e.perfilSolicitado(),
             e.status(),
             seleccion
-            
         );
     }
 }

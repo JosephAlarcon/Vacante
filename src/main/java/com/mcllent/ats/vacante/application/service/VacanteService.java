@@ -9,11 +9,6 @@ public class VacanteService {
 
 	private final VacanteRepositoryPort vacantePort;
 
-	public Vacante obtenerPorId(Long id) {
-		return vacantePort.findById(id)
-				.orElseThrow(() -> new VacanteNotFoundException("Vacante no encontrada con id: " + id));
-	}
-
 	public VacanteService(VacanteRepositoryPort vacantePort) {
 		this.vacantePort = vacantePort;
 	}
@@ -22,10 +17,24 @@ public class VacanteService {
 		return vacantePort.crear(vacante, siglas);
 	}
 
+	public Vacante obtenerPorId(Long id) {
+		return vacantePort.findById(id)
+				.orElseThrow(() -> new VacanteNotFoundException("Vacante no encontrada con id: " + id));
+	}
+
 	public Vacante actualizar(Long id, Vacante datosNuevos) {
 		if (!vacantePort.findById(id).isPresent()) {
 			throw new VacanteNotFoundException("Vacante no encontrada con id: " + id);
 		}
 		return vacantePort.actualizar(datosNuevos);
 	}
+
+	public Vacante cambiarEstado(Long idVacante, Integer nuevoEstado) {
+		return vacantePort.cambiarEstado(idVacante, nuevoEstado);
+	}
+
+	public void deshabilitarVacante(Long id) {
+		vacantePort.deshabilitarVacante(id);
+	}
+
 }

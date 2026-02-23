@@ -5,6 +5,7 @@ import org.springframework.transaction.annotation.Propagation;
 import java.time.LocalDateTime;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
+
 import com.mcllent.ats.vacante.domain.model.Vacante;
 import com.mcllent.ats.vacante.domain.port.out.TicketRepositoryPort;
 import com.mcllent.ats.vacante.domain.port.out.VacanteRepositoryPort;
@@ -215,6 +216,32 @@ public class VacantePersistanceAdapter implements VacanteRepositoryPort {
 	@Override
 	public Optional<Vacante> findById(Long id) {
 		return vacanteJpaRepository.findById(id).map(VacanteMapper::toDomain);
+	}
+
+	@Override
+    public Vacante cambiarEstado(Long idVacante, Integer nuevoEstadoId) {
+        VacanteEntity vacante = vacanteJpaRepository
+        		.findById(idVacante).orElseThrow();
+        
+        CatEstatusVacanteEntity nuevoEstado = catEstatusVacanteJpaRepository
+        		.findById(nuevoEstadoId).orElseThrow();
+        
+        vacante.setEstatusVacante(nuevoEstado);
+        vacante.setFechaActualizacion(LocalDateTime.now());
+        
+        VacanteEntity actualizada = vacanteJpaRepository.save(vacante);
+        
+        return VacanteMapper.toDomain(actualizada);
+    }
+	
+	@Override
+	public void deshabilitarVacante(Long id) {
+	    VacanteEntity vacante = vacanteJpaRepository
+	    		.findById(id).orElseThrow();
+	    
+	    vacante.setStatus(false);
+	    vacante.setFechaActualizacion(LocalDateTime.now());
+	    vacanteJpaRepository.save(vacante);
 	}
 
 }
